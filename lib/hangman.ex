@@ -1,9 +1,14 @@
 defmodule Hangman do
   def score_guess({secret, correct, wrong, life}, guess) do
-    if String.contains?(secret,guess) do
-      {secret, correct <> guess, wrong, life}
-    else
-      {secret, correct, wrong <> guess, life-1}
+    cond do
+      String.contains?(wrong,guess)->
+        {secret, correct , wrong, life}
+      String.contains?(correct,guess)->
+        {secret, correct , wrong, life}
+      not String.contains?(secret,guess) ->
+        {secret, correct , wrong <> guess, life-1}
+      true ->
+        {secret, correct <> guess, wrong, life}
     end
   end
 end
