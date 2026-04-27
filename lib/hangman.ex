@@ -13,4 +13,10 @@ defmodule Hangman do
         {secret, correct <> guess, wrong, life}
     end
   end
+  def format_feedback({secret, correct, _wrong, _life}) do
+    original = String.graphemes(secret)
+    correctos = String.graphemes(correct)
+    parametro = Enum.filter(original,fn x -> x not in correctos end)
+    String.replace(secret,parametro,"-")
+  end
 end
